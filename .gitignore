@@ -1,0 +1,22 @@
+# ISOs (pesan mas de 5 GB y la de Microsoft no se puede redistribuir)
+*.iso
+*.wim
+*.esd
+
+# Carpetas de trabajo y salida
+work/
+out/
+
+# autounattend generado (lleva tu contrasena)
+autounattend.xml
+
+# Configuraciones exportadas (pueden incluir licencias)
+payload/postinstall/config/settings/*.reg
+
+# Recursos de Windows 7 (iconos, temas, sonidos, fondos): tienen derechos de
+# Microsoft o de sus autores, se quedan solo en tu PC
+assets/*
+!assets/LEEME.md
+
+# Logs
+payload/postinstall/logs/

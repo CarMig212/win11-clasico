@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Plantilla de instalacion automatica para Windows 11 (es-MX).
+  build-iso.ps1 reemplaza los valores {{...}} y guarda el resultado
+  como autounattend.xml dentro de la ISO. El archivo generado NUNCA
+  se sube al repo porque lleva tu contrasena.
+
+  Lo que se deja INTERACTIVO a proposito (por seguridad):
+    - Elegir el disco y las particiones (para que nunca borre un disco sin que tu lo veas).
+    - Clave/edicion: en tu laptop la toma sola del firmware (Windows 11 Home).
+      En la maquina virtual elige "No tengo clave de producto" y luego "Windows 11 Home".
+-->
+<unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">
+
+  <!-- Paso 1: el instalador (WinPE) -->
+  <settings pass="windowsPE">
+    <component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <SetupUILanguage>
+        <UILanguage>es-MX</UILanguage>
+      </SetupUILanguage>
+      <!-- 080a:0000080a = Espanol (Mexico) con teclado Latinoamericano -->
+      <InputLocale>080a:0000080a</InputLocale>
+      <SystemLocale>es-MX</SystemLocale>
+      <UILanguage>es-MX</UILanguage>
+      <UserLocale>es-MX</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <UserData>
+        <AcceptEula>true</AcceptEula>
+      </UserData>
+    </component>
+  </settings>
+
+  <!-- Paso 2: configuracion del equipo -->
+  <settings pass="specialize">
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <ComputerName>{{COMPUTER_NAME}}</ComputerName>
+      <TimeZone>Central Standard Time (Mexico)</TimeZone>
+    </component>
+  </settings>
+
+  <!-- Paso 3: la bienvenida (OOBE) y tu cuenta -->
+  <settings pass="oobeSystem">
+    <component name="Microsoft-Windows-International-Core" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <InputLocale>080a:0000080a</InputLocale>
+      <SystemLocale>es-MX</SystemLocale>
+      <UILanguage>es-MX</UILanguage>
+      <UserLocale>es-MX</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <OOBE>
+        <HideEULAPage>true</HideEULAPage>
+        <HideOEMRegistrationScreen>true</HideOEMRegistrationScreen>
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+        <!-- 3 = no mandar datos opcionales de diagnostico -->
+        <ProtectYourPC>3</ProtectYourPC>
+      </OOBE>
+      <UserAccounts>
+        <LocalAccounts>
+          <LocalAccount wcm:action="add">
+            <Name>{{USERNAME}}</Name>
+            <DisplayName>{{DISPLAY_NAME}}</DisplayName>
+            <!-- "Administrators" en ingles: Windows lo traduce solo a "Administradores" -->
+            <Group>Administrators</Group>
+            <Password>
+              <Value>{{PASSWORD}}</Value>
+              <PlainText>true</PlainText>
+            </Password>
+          </LocalAccount>
+        </LocalAccounts>
+      </UserAccounts>
+      <!-- Inicia sesion sola UNA vez para correr la post-instalacion -->
+      <AutoLogon>
+        <Enabled>true</Enabled>
+        <LogonCount>1</LogonCount>
+        <Username>{{USERNAME}}</Username>
+        <Password>
+          <Value>{{PASSWORD}}</Value>
+          <PlainText>true</PlainText>
+        </Password>
+      </AutoLogon>
+      <FirstLogonCommands>
+        <SynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\postinstall\setup.ps1"</CommandLine>
+          <Description>Post-instalacion: limpieza, ajustes y programas</Description>
+        </SynchronousCommand>
+      </FirstLogonCommands>
+    </component>
+  </settings>
+</unattend>

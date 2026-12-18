@@ -1,0 +1,51 @@
+FASE 2 - ASPECTO WINDOWS 7 (cambios a fondo, se hacen a mano)
+================================================================
+
+Estos cambios tocan partes delicadas de Windows (temas, ventanas, inicio de
+sesion). Por eso no se automatizan: primero pruebalos en la maquina virtual,
+tomando una instantanea (snapshot) antes de cada uno.
+
+Regla de oro: descarga cada herramienta SOLO de su pagina o repo oficial de
+GitHub, nunca de un "pack" resubido en un foro o en Mega.
+
+Nivel de riesgo:  [B] bajo  [M] medio  [A] alto
+
+[ ] 1. StartAllBack  [B]
+       Ya viene instalado. Pon tu licencia y revisa que se importo tu
+       configuracion (barra, menu inicio, Explorador estilo 7).
+
+[ ] 2. Windhawk: mods  [B]
+       Ya viene instalado. Abrelo y busca mods para lo que extranes del 7
+       (Explorador, barra, menu contextual...). Cada mod se apaga con un clic.
+
+[ ] 3. Efecto Aero en las ventanas (transparencia y desenfoque)  [M]
+       Herramienta tipo DWMBlurGlass (GitHub). Si un juego o programa se ve
+       raro, desactivalo para ese programa.
+
+[ ] 4. Tema visual de Windows 7 (botones, bordes, barras)  [M]
+       Necesita un parcheador de temas (ej. SecureUxTheme, que no modifica
+       archivos del sistema) + un tema .msstyles de Windows 7.
+       Los temas quedan copiados en C:\Windows\Resources\Themes si los
+       pusiste en assets\themes.
+
+[ ] 5. Iconos de Windows 7  [M]
+       Preferible por mods de redireccion de recursos (Windhawk) en lugar
+       de reemplazar archivos del sistema como imageres.dll.
+       Tus iconos quedan en C:\Clasico\icons si los pusiste en assets\icons.
+
+[ ] 6. Sonidos de Windows 7  [B]
+       Panel de control > Sonido > Sonidos. Quedan en C:\Windows\Media\Clasico.
+
+[ ] 7. Pantalla de bloqueo e inicio de sesion estilo 7 (AuthUX u otra)  [A]
+       Es lo mas delicado: si falla, puedes quedarte sin poder iniciar sesion.
+       Antes de instalarlo en la laptop real:
+         - Pruebalo varias veces en la VM (incluye reiniciar y bloquear con Win+L).
+         - Ten una USB de instalacion a la mano para entrar a recuperacion.
+         - Ten el PIN o contrasena de tu cuenta anotado fuera de la PC.
+
+[ ] 8. Cosas del panel de control que quieras regresar  [B-M]
+       Anota cuales y busca si hay mod de Windhawk o ajuste de registro;
+       si lo encuentras, agregalo a 02-tweaks.ps1 para la siguiente version.
+
+Cuando algo quede estable en la VM: pasalo al repo (script, .reg o assets)
+para que la siguiente ISO ya lo traiga.

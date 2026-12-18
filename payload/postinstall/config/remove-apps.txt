@@ -1,0 +1,36 @@
+# Apps que se quitan en la post-instalacion.
+# Una por linea, se aceptan comodines (*). Las lineas con # se ignoran.
+# Para conservar una, solo ponle # al inicio.
+#
+# A proposito NO se quitan: Microsoft Store, Calculadora, Fotos, Bloc de notas,
+# Terminal, Recortes, Xbox/Game Bar (por si juegas) ni nada del sistema.
+
+Clipchamp.Clipchamp
+Microsoft.BingNews
+Microsoft.BingWeather
+Microsoft.BingSearch
+Microsoft.GetHelp
+Microsoft.Getstarted
+Microsoft.MicrosoftOfficeHub
+Microsoft.MicrosoftSolitaireCollection
+Microsoft.MicrosoftStickyNotes
+Microsoft.People
+Microsoft.PowerAutomateDesktop
+Microsoft.Todos
+Microsoft.WindowsFeedbackHub
+Microsoft.WindowsMaps
+Microsoft.ZuneMusic
+Microsoft.YourPhone
+Microsoft.OutlookForWindows
+Microsoft.Copilot
+Microsoft.Windows.DevHome
+MicrosoftCorporationII.QuickAssist
+MicrosoftTeams
+MSTeams
+Microsoft.549981C3F5F10
+# Cortana (549981C3F5F10). Si una app de arriba resulta que si la usas, comentala.
+
+# Xbox: descomenta si NO juegas en la laptop
+# Microsoft.XboxApp
+# Microsoft.GamingApp
+# Microsoft.XboxGamingOverlay

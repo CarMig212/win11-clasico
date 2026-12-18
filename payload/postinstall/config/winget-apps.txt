@@ -1,0 +1,25 @@
+# Programas que se instalan solos con winget.
+# Un Id por linea. Para apps de la Microsoft Store: msstore:<Id>
+# Busca Ids con:  winget search <nombre>
+# Lo que va despues de # se ignora.
+
+# --- Personalizacion estilo Windows 7 ---
+StartIsBack.StartAllBack          # Barra de tareas, menu inicio y Explorador estilo 7 (de paga: pon tu licencia despues)
+RamenSoftware.Windhawk            # Mods de Windows (ver FASE-2)
+
+# --- Lenovo ---
+msstore:9WZDNCRFJ4MV              # Lenovo Vantage: modos de ventilador, carga de bateria, actualizaciones de drivers
+
+# --- Basicos ---
+Mozilla.Firefox
+7zip.7zip
+VideoLAN.VLC
+Notepad++.Notepad++
+
+# --- Desarrollo (escuela) ---
+Git.Git
+Microsoft.VisualStudioCode
+OpenJS.NodeJS.LTS
+Python.Python.3.12
+
+# --- Agrega aqui lo tuyo ---
